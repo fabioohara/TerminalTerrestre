@@ -1,0 +1,102 @@
+.login-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.login-theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 10;
+}
+
+/* Efectos de fondo abstracto y moderno */
+.login-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at top right, rgba(255, 215, 0, 0.15), transparent 40%),
+                radial-gradient(circle at bottom left, rgba(255, 215, 0, 0.05), transparent 30%);
+    z-index: 1;
+}
+
+[data-theme="light"] .login-overlay {
+    background: radial-gradient(circle at top right, rgba(201, 160, 0, 0.12), transparent 42%),
+                radial-gradient(circle at bottom left, rgba(201, 160, 0, 0.06), transparent 32%);
+}
+
+.login-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    z-index: 5;
+    box-shadow: var(--login-card-shadow);
+    transform: translateY(0);
+    animation: floatIn 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes floatIn {
+    0% { transform: translateY(30px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.login-brand-logo {
+    max-width: min(320px, 100%);
+    height: auto;
+    max-height: 96px;
+    object-fit: contain;
+    display: inline-block;
+}
+
+.login-header__tagline {
+    margin-top: 14px;
+    margin-bottom: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.login-header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+}
+
+.btn-login {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 14px;
+    font-size: 1.05rem;
+}
+
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.alert-danger {
+    background-color: rgba(255, 74, 74, 0.15);
+    color: var(--danger);
+    border: 1px solid rgba(255, 74, 74, 0.3);
+}

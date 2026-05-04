@@ -1,0 +1,368 @@
+/**
+ * Estilos SOLO para la página Emitir ticket.
+ * Todo bajo .ticket-emit-page para no afectar otras vistas.
+ */
+
+@keyframes ticket-emit-page-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.ticket-emit-page {
+    animation: ticket-emit-page-fade 0.25s ease;
+    max-width: 960px;
+}
+
+.ticket-emit-page .inline-icon {
+    vertical-align: middle;
+}
+
+.ticket-emit-page .ticket-emit-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.ticket-emit-page .ticket-emit-header-actions h1 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.ticket-emit-page .ticket-emit-header-actions .text-muted {
+    max-width: 560px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.ticket-emit-page .ticket-emit-reports-link {
+    flex-shrink: 0;
+    align-self: center;
+}
+
+/* Recordatorio flotante del último emitido */
+.ticket-emit-page .ticket-emit-reminder {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 8000;
+    max-width: min(420px, calc(100vw - 40px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--border-radius, 12px);
+    background: var(--glass-bg, rgba(30, 30, 35, 0.95));
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 215, 0, 0.35);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.ticket-emit-page .ticket-emit-reminder-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    font-size: 13px;
+    line-height: 1.35;
+    min-width: 0;
+}
+
+.ticket-emit-page .ticket-emit-reminder-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.65;
+    width: 100%;
+}
+
+.ticket-emit-page .ticket-emit-reminder-code {
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 0.04em;
+}
+
+.ticket-emit-page .ticket-emit-reminder-meta {
+    opacity: 0.9;
+    font-size: 12px;
+}
+
+.ticket-emit-page .ticket-emit-reminder-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.ticket-emit-page .ticket-emit-reminder-btn {
+    padding: 8px 10px !important;
+    min-width: 40px;
+}
+
+@media (max-width: 600px) {
+    .ticket-emit-page .ticket-emit-reminder {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        flex-wrap: wrap;
+    }
+}
+
+/* Tarjeta principal: usa padding global de .card (24px) */
+.ticket-emit-page .ticket-emit-form.form-card {
+    margin-bottom: 32px;
+}
+
+.ticket-emit-page .ticket-emit-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+@media (max-width: 768px) {
+    .ticket-emit-page .ticket-emit-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ticket-emit-page .ticket-emit-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin: 24px 0;
+}
+
+.ticket-emit-page .ticket-emit-label-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px !important;
+    font-size: 0.9rem;
+}
+
+.ticket-emit-page .ticket-emit-section-title {
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+.ticket-emit-page .ticket-emit-micro {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 0;
+}
+
+.ticket-emit-page .ticket-emit-help {
+    display: block;
+    margin-top: 4px !important;
+    font-size: 12px !important;
+    line-height: 1.3;
+}
+
+.ticket-emit-page .ticket-emit-cobro-row {
+    margin-bottom: 0 !important;
+}
+
+.ticket-emit-page .ticket-emit-submit {
+    padding: 12px 20px !important;
+    font-size: 1rem !important;
+}
+
+.ticket-emit-page .ticket-route-type-options--compact {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px !important;
+}
+
+.ticket-emit-page .ticket-route-type-options--compact .ticket-route-type-option {
+    flex: 1;
+    min-width: min(100%, 160px);
+    padding: 10px 12px;
+}
+
+.ticket-emit-page .ticket-hub-arrival-summary--compact {
+    padding: 10px 12px !important;
+    margin-top: 8px;
+}
+
+.ticket-emit-page .ticket-hub-line {
+    margin: 0 0 6px !important;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.ticket-emit-page .ticket-hub-line--muted {
+    opacity: 0.88;
+    font-size: 12px;
+}
+
+.ticket-emit-page .ticket-emit-form .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+@media (max-width: 600px) {
+    .ticket-emit-page .ticket-emit-form .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.ticket-emit-page .ticket-route-type-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.ticket-emit-page .ticket-route-type-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+}
+
+.ticket-emit-page .ticket-route-type-option:hover {
+    border-color: rgba(100, 181, 246, 0.45);
+}
+
+.ticket-emit-page .ticket-route-type-option.is-selected {
+    border-color: rgba(100, 181, 246, 0.7);
+    background: rgba(33, 150, 243, 0.1);
+}
+
+.ticket-emit-page .ticket-route-type-option input {
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.ticket-emit-page .ticket-hub-arrival-summary {
+    padding: 12px 14px;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(100, 181, 246, 0.2);
+}
+
+.ticket-emit-page .ticket-lookup-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.ticket-emit-page .ticket-lookup-tabs button {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: rgba(255, 255, 255, 0.04);
+    color: inherit;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.ticket-emit-page .ticket-lookup-tabs button:hover {
+    border-color: var(--primary-color);
+}
+
+.ticket-emit-page .ticket-lookup-tabs button.active {
+    background: rgba(255, 215, 0, 0.12);
+    border-color: var(--primary-color);
+    font-weight: 600;
+}
+
+.ticket-emit-page .ticket-vehicle-summary {
+    padding: 16px !important;
+    margin-bottom: 12px !important;
+    border-radius: 8px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid var(--glass-border);
+}
+
+.ticket-emit-page .ticket-vehicle-summary h4 {
+    margin: 0 0 12px;
+    font-size: 1rem !important;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ticket-emit-page .ticket-vehicle-summary dl {
+    margin: 0;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 8px 16px;
+    font-size: 0.95rem;
+}
+
+.ticket-emit-page .ticket-vehicle-summary dt {
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 500;
+}
+
+.ticket-emit-page .ticket-vehicle-summary dd {
+    margin: 0;
+    font-weight: 600;
+}
+
+.ticket-emit-page .ticket-plate-search-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.ticket-emit-page .ticket-plate-search-row .form-group {
+    flex: 1;
+    min-width: 160px;
+    margin-bottom: 0;
+}
+
+.ticket-emit-page .ticket-emit-form .ticket-emit-amount {
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    color: var(--primary-color);
+    background-color: rgba(255, 215, 0, 0.06);
+}
+
+/* Quitar flechas (spinners) de Pasajeros y Monto — solo teclado / pegado */
+.ticket-emit-page .ticket-emit-form input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.ticket-emit-page .ticket-emit-form input[type='number']::-webkit-outer-spin-button,
+.ticket-emit-page .ticket-emit-form input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+[data-theme='light'] .ticket-emit-page .ticket-vehicle-summary dt {
+    color: var(--text-muted);
+}
+
+[data-theme='light'] .ticket-emit-page .ticket-emit-reminder {
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.12);
+    border-color: rgba(201, 160, 0, 0.45);
+}
+
+[data-theme='light'] .ticket-emit-page .ticket-emit-amount-readonly {
+    border-color: var(--border-color) !important;
+}

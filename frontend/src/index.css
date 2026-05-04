@@ -1,0 +1,391 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  color-scheme: dark;
+  /* Premium Color Palette (Black, White, Yellow dominant) */
+  --primary-color: #FFD700; /* Vibrant Yellow */
+  --primary: var(--primary-color);
+  --primary-hover: #E6C200;
+  --bg-dark: #121212; /* Deep Black */
+  --bg-secondary: #1E1E1E; /* Dark Gray for cards */
+  --text-main: #FFFFFF;
+  --text-muted: #A0A0A0;
+  --border-color: #333333;
+  --danger: #FF4A4A;
+  --success: #00E676;
+  --report-warning: #ffb300;
+  
+  /* Layout */
+  --sidebar-width: 250px;
+  --header-height: 70px;
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(30, 30, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  --surface-elevated: rgba(0, 0, 0, 0.2);
+  --login-card-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* —— Modo claro: solo redefine variables y algunos contrastes —— */
+[data-theme="light"] {
+  color-scheme: light;
+  --primary-color: #c9a000;
+  --primary: var(--primary-color);
+  --primary-hover: #a68500;
+  --bg-dark: #e8eaef;
+  --bg-secondary: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #cbd5e1;
+  --danger: #dc2626;
+  --success: #059669;
+  --report-warning: #d97706;
+  --glass-bg: rgba(255, 255, 255, 0.92);
+  --glass-border: rgba(15, 23, 42, 0.08);
+  --card-shadow: 0 8px 28px rgba(15, 23, 42, 0.08);
+  --surface-elevated: rgba(15, 23, 42, 0.04);
+  --login-card-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark); 
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color); 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color); 
+}
+
+/* Typography Headings */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.text-primary { color: var(--primary-color); }
+.text-muted { color: var(--text-muted); }
+
+/* Premium Buttons */
+.btn {
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.95rem;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #000;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.2);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-main);
+  background-color: rgba(255,255,255,0.05);
+}
+
+[data-theme="light"] .btn-secondary:hover {
+  border-color: var(--text-muted);
+  background-color: rgba(15, 23, 42, 0.06);
+}
+
+.btn-danger {
+  background-color: rgba(255, 74, 74, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(255, 74, 74, 0.3);
+}
+
+.btn-danger:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+/* Premium Inputs */
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: rgba(0,0,0,0.2);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  color: var(--text-main);
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.1);
+}
+
+/* Listas desplegables más visibles en tema oscuro */
+select.form-control,
+select.form-select-enhanced {
+  cursor: pointer;
+  background-color: #2a2a2a;
+  background-image: linear-gradient(45deg, transparent 50%, var(--primary-color) 50%),
+    linear-gradient(135deg, var(--primary-color) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 2px), calc(100% - 13px) calc(50% + 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  border-color: rgba(255, 215, 0, 0.45);
+  color: #fff;
+  padding-right: 36px;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select.form-control:hover,
+select.form-select-enhanced:hover {
+  border-color: var(--primary-color);
+  background-color: #333;
+}
+
+select.form-control option,
+select.form-select-enhanced option {
+  background: #1e1e1e;
+  color: #f5f5f5;
+  padding: 10px;
+}
+
+/* Modo claro: campos y listas */
+[data-theme="light"] .form-control {
+  background-color: #ffffff;
+  color: var(--text-main);
+  border-color: var(--border-color);
+}
+
+[data-theme="light"] .form-control:focus {
+  box-shadow: 0 0 0 3px rgba(201, 160, 0, 0.2);
+}
+
+[data-theme="light"] select.form-control,
+[data-theme="light"] select.form-select-enhanced {
+  background-color: #f1f5f9;
+  color: var(--text-main);
+  border-color: rgba(201, 160, 0, 0.35);
+}
+
+[data-theme="light"] select.form-control:hover,
+[data-theme="light"] select.form-select-enhanced:hover {
+  background-color: #e2e8f0;
+}
+
+[data-theme="light"] select.form-control option,
+[data-theme="light"] select.form-select-enhanced option {
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+/* Glassmorphism Cards */
+.card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius);
+  padding: 24px;
+  box-shadow: var(--card-shadow);
+}
+
+/* Badges */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.badge-active { background: rgba(0, 230, 118, 0.15); color: var(--success); }
+.badge-used { background: rgba(255, 215, 0, 0.15); color: var(--primary-color); }
+.badge-voided { background: rgba(255, 74, 74, 0.15); color: var(--danger); }
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Utilidades de espaciado (usadas en Dashboard, Reportes, admin) */
+.mt-4 {
+  margin-top: 1.5rem;
+}
+
+.mt-3 {
+  margin-top: 1rem;
+}
+
+/* Botón tema (Layout / Login) */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border-color);
+  background: var(--surface-elevated);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--primary-color);
+  background: rgba(255, 215, 0, 0.1);
+}
+
+[data-theme="light"] .theme-toggle-btn:hover {
+  background: rgba(201, 160, 0, 0.12);
+}
+
+/* Alertas globales (reportes, admin, tickets) */
+.alert {
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+}
+
+.alert-danger {
+  background: rgba(255, 74, 74, 0.12);
+  color: var(--danger);
+  border-color: rgba(255, 74, 74, 0.28);
+}
+
+.alert-success {
+  background: rgba(0, 230, 118, 0.1);
+  color: var(--success);
+  border-color: rgba(5, 150, 105, 0.28);
+}
+
+[data-theme="light"] .alert-danger {
+  background: rgba(220, 38, 38, 0.08);
+  color: #b91c1c;
+  border-color: rgba(220, 38, 38, 0.35);
+}
+
+[data-theme="light"] .alert-success {
+  background: rgba(5, 150, 105, 0.1);
+  color: #047857;
+  border-color: rgba(5, 150, 105, 0.35);
+}
+
+/* Tablas y filas en modo claro (mejor contraste que gris sobre blanco) */
+[data-theme="light"] .reports-table tbody tr:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .alert-danger {
+  background: rgba(220, 38, 38, 0.08);
+  border-color: rgba(220, 38, 38, 0.22);
+}
+
+[data-theme="light"] .alert-success {
+  background: rgba(5, 150, 105, 0.1);
+  border-color: rgba(5, 150, 105, 0.25);
+}
+
+/* Modo claro: tablas y bloques con fondo fijo oscuro heredado */
+[data-theme="light"] textarea.form-control {
+  background-color: #ffffff;
+  color: var(--text-main);
+}
+
+[data-theme="light"] .card {
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+}
+
+/* Tarifario: cabecera del formulario y botón cerrar visible */
+.fares-form-panel__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.fares-form-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.fares-form-close-x {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 !important;
+  border: 2px solid var(--border-color) !important;
+  background: var(--surface-elevated) !important;
+  color: var(--text-main) !important;
+}
+
+.fares-form-close-x:hover {
+  border-color: var(--primary-color) !important;
+  color: var(--primary-color) !important;
+}
+
+.fares-form-footer-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+  align-items: center;
+}

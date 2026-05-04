@@ -1,0 +1,14 @@
+{
+  "name": "terminal-terrestre",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Monorepo: API Express + SPA Vite (Hostinger Node u otro hosting con Node.js)",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "npm ci --prefix backend && npm ci --prefix frontend && npm run build --prefix frontend",
+    "postinstall": "npm run build",
+    "start": "node backend/index.js"
+  }
+}

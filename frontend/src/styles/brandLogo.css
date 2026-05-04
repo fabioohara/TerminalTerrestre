@@ -1,0 +1,11 @@
+/**
+ * Logo PNG (idealmente con canal alpha). Sin multiply para no alterar bordes transparentes.
+ */
+.app-brand-logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    mix-blend-mode: normal;
+}

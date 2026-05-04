@@ -1,0 +1,113 @@
+.toast-stack {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 10050;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: min(400px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.toast-stack .toast {
+    pointer-events: auto;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    animation: toast-in 0.28s ease-out;
+    backdrop-filter: blur(12px);
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.toast__text {
+    flex: 1;
+    min-width: 0;
+}
+
+.toast__close {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: inherit;
+    cursor: pointer;
+    opacity: 0.85;
+    transition: background 0.15s ease, opacity 0.15s ease;
+}
+
+.toast__close:hover {
+    opacity: 1;
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.toast--success {
+    background: rgba(22, 40, 28, 0.92);
+    color: #b9f6ca;
+    border-color: rgba(0, 230, 118, 0.35);
+}
+
+[data-theme='light'] .toast--success {
+    background: rgba(236, 253, 241, 0.97);
+    color: #0d4f2b;
+    border-color: rgba(0, 150, 80, 0.25);
+}
+
+.toast--error {
+    background: rgba(45, 22, 22, 0.92);
+    color: #ffcdd2;
+    border-color: rgba(255, 74, 74, 0.4);
+}
+
+[data-theme='light'] .toast--error {
+    background: rgba(255, 241, 241, 0.97);
+    color: #8b1010;
+    border-color: rgba(200, 40, 40, 0.25);
+}
+
+.toast--info {
+    background: rgba(22, 28, 40, 0.92);
+    color: #e3e8ef;
+    border-color: rgba(100, 150, 255, 0.25);
+}
+
+[data-theme='light'] .toast--info {
+    background: rgba(248, 250, 255, 0.97);
+    color: #1e293b;
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+@media (max-width: 520px) {
+    .toast-stack {
+        top: auto;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        max-width: none;
+    }
+}

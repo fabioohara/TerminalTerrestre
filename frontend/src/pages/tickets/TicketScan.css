@@ -1,0 +1,301 @@
+.ticket-scan-container {
+    animation: fadeIn 0.4s ease;
+}
+
+/* Encabezado: título + descripción */
+.ticket-scan-container .header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ticket-scan-container .header-actions h1 {
+    margin: 0 0 14px;
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ticket-scan-container .header-actions .text-muted {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.55;
+    max-width: 44rem;
+}
+
+/* Terminal de llegada (admin) */
+.ticket-scan-terminal-card {
+    padding: 22px 26px !important;
+    margin-bottom: 28px !important;
+    max-width: min(100%, 560px);
+}
+
+.ticket-scan-terminal-card .ticket-scan-terminal-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px !important;
+    font-size: 0.95rem;
+    line-height: 1.4;
+}
+
+.validation-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px 32px;
+    margin-top: 0;
+    align-items: start;
+}
+
+/* Columna izquierda: más aire entre tarjetas apiladas */
+.ticket-scan-left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.scanner-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+}
+
+.ticket-scan-container .scanner-card {
+    padding: 26px 28px !important;
+    margin-bottom: 0 !important;
+}
+
+.ticket-scan-code-heading {
+    margin: 0 0 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ticket-scan-code-hint {
+    margin: 0 0 22px;
+    font-size: 0.9rem;
+    line-height: 1.55;
+}
+
+.ticket-scan-container .manual-form {
+    gap: 14px;
+    align-items: center;
+}
+
+.ticket-scan-container .manual-form .form-control {
+    min-height: 48px;
+}
+
+/* Viajes pendientes */
+.ticket-scan-pending-card {
+    padding: 22px 24px !important;
+}
+
+.ticket-scan-pending-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ticket-scan-pending-head h3 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.ticket-scan-pending-list {
+    max-height: 320px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-scan-pending-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: rgba(255, 193, 7, 0.07);
+    border-radius: 10px;
+    border-left: 3px solid var(--primary-color);
+}
+
+.ticket-scan-pending-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.ticket-scan-pending-code {
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    margin-bottom: 6px;
+    line-height: 1.3;
+}
+
+.ticket-scan-pending-meta {
+    font-size: 0.8125rem;
+    color: rgba(255, 255, 255, 0.55);
+    line-height: 1.45;
+}
+
+.ticket-scan-pending-actions {
+    display: flex;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+#reader {
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border-color) !important;
+}
+
+#reader__scan_region {
+    background: #000;
+}
+
+#reader__dashboard_section_csr button {
+    background-color: var(--primary-color) !important;
+    color: #000 !important;
+    border: none !important;
+    padding: 8px 16px !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-family: 'Inter', sans-serif !important;
+    margin-top: 10px !important;
+    cursor: pointer !important;
+}
+
+.inline-icon {
+    vertical-align: middle;
+    margin-left: 8px;
+    margin-bottom: 4px;
+}
+
+.manual-entry {
+    width: 100%;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px dashed var(--border-color);
+}
+
+.manual-form {
+    display: flex;
+    gap: 12px;
+}
+
+.results-panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 420px;
+    position: sticky;
+    top: 16px;
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    min-height: 420px;
+    padding: 40px 28px;
+    background: transparent;
+    border: 1px dashed var(--border-color);
+    border-radius: var(--border-radius);
+}
+
+.empty-state .text-muted {
+    font-size: 1rem;
+    line-height: 1.5;
+    text-align: center;
+    max-width: 280px;
+}
+
+.empty-state svg {
+    margin-bottom: 24px !important;
+}
+
+.result-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    min-height: 400px;
+    justify-content: center;
+}
+
+.result-card.success {
+    border-color: var(--success);
+    background: rgba(0, 230, 118, 0.05);
+}
+
+.result-card.error {
+    border-color: var(--danger);
+    background: rgba(255, 74, 74, 0.05);
+}
+
+.icon-success { color: var(--success); margin-bottom: 16px; }
+.icon-error { color: var(--danger); margin-bottom: 16px; }
+
+.success-text { color: var(--success); margin-bottom: 8px; }
+.error-text { color: var(--danger); margin-bottom: 8px; }
+
+.validation-msg {
+    font-size: 1.1rem;
+    margin-bottom: 24px;
+}
+
+.ticket-details-box {
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 12px;
+    width: 100%;
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.ticket-details-box p {
+    margin-bottom: 8px;
+    font-size: 1.05rem;
+}
+
+@media (max-width: 992px) {
+    .validation-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .results-panel {
+        position: static;
+        top: auto;
+    }
+}
